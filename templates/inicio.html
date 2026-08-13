@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Aprende algo real | CursosAppV2{% endblock %}
+{% block content %}
+<section class="hero-section">
+    <div class="container site-container">
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> Laboratorio de habilidades digitales</p>
+                <h1>Tu próximo <em>comando</em> empieza aquí.</h1>
+                <p class="hero-lede">Cursos directos para dejar de mirar el código desde afuera. Aprende Python, R o Linux con una ruta que cabe en tu semana.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-signal" href="{{ url_for('cursos') }}">Explorar cursos <span>↗</span></a>
+                    <a class="text-link" href="{{ url_for('oferta') }}">Ver pase completo <span>→</span></a>
+                </div>
+                <div class="hero-proof"><span class="proof-line"></span><span>3 cursos · 59 horas de práctica</span></div>
+            </div>
+            <div class="hero-terminal" aria-label="Terminal de CursosAppV2">
+                <div class="terminal-topbar"><span class="terminal-dot dot-coral"></span><span class="terminal-dot dot-violet"></span><span class="terminal-dot dot-mint"></span><span class="terminal-label">cursosapp_v2 / bienvenida</span></div>
+                <div class="terminal-body">
+                    <p><span class="code-muted">01</span> <span class="code-prompt">&gt;</span> <span class="code-key">cursosapp</span> <span class="code-punctuation">--modo</span> <span class="code-string">práctico</span></p>
+                    <p><span class="code-muted">02</span> <span class="code-prompt">&gt;</span> <span class="code-output">iniciando ruta de aprendizaje...</span></p>
+                    <div class="terminal-result"><span class="result-symbol">✓</span><div><strong>Acceso concedido</strong><small>elige una habilidad para comenzar</small></div></div>
+                    <div class="terminal-courses">{% for course in courses %}<span><i class="mini-marker marker-{{ course.color }}"></i>{{ course.nombre }}</span>{% endfor %}</div>
+                    <p class="terminal-cursor"><span class="code-prompt">&gt;</span> <span class="cursor-block"></span></p>
+                </div>
+                <div class="terminal-sticker">RUN<br><span>WITH<br>INTENT</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="signal-strip" aria-label="Resumen de la propuesta"><div class="container site-container signal-grid"><div><span class="signal-number">03</span><span class="signal-label">rutas de entrada</span></div><div><span class="signal-number">59</span><span class="signal-label">horas para practicar</span></div><div><span class="signal-number">01</span><span class="signal-label">certificado por curso</span></div><div class="signal-aside">Sin vueltas. Solo lo que necesitas para avanzar.</div></div></section>
+<section class="section-pad course-preview"><div class="container site-container"><div class="section-heading-row"><div><p class="eyebrow">Elige tu primera herramienta</p><h2>Aprende con las manos<br><span>sobre el teclado.</span></h2></div><a class="text-link d-none d-md-inline-flex" href="{{ url_for('cursos') }}">Ver los 3 cursos <span>→</span></a></div><div class="row g-4 mt-2">{% for course in courses %}<div class="col-md-4"><article class="course-card course-card-{{ course.color }}"><div class="course-card-top"><span class="course-index">0{{ loop.index }}</span><span class="course-level">{{ course.nivel }}</span></div><div class="course-art"><img src="{{ url_for('static', filename=course.imagen) }}" alt="Ilustración de {{ course.nombre }}"></div><div class="course-card-body"><h3>{{ course.nombre }}</h3><p>{{ course.descripcion }}</p><div class="course-meta"><span>{{ course.duracion }}</span><strong>S/ {{ course.precio }}</strong></div></div></article></div>{% endfor %}</div></div></section>
+<section class="offer-teaser section-pad"><div class="container site-container"><div class="offer-panel"><div class="offer-copy"><p class="eyebrow eyebrow-light">La ruta completa</p><h2>Los tres lenguajes.<br><em>Una sola entrada.</em></h2><p>Python, R y Linux en un pase que también incluye tus tres certificados.</p><a class="btn btn-paper" href="{{ url_for('oferta') }}">Conocer la oferta <span>↗</span></a></div><div class="offer-price"><small>pase completo</small><strong>S/ {{ offer.precio }}</strong><span>certificados incluidos</span></div></div></div></section>
+{% endblock %}

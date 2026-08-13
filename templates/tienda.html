@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Tienda de llaveros | CursosAppV2{% endblock %}
+{% block content %}
+<section class="page-intro page-intro-store"><div class="container site-container"><p class="eyebrow">Pequeños artefactos / 02 piezas</p><h1>Código que<br><em>puedes llevar.</em></h1><p>Dos llaveros de plástico pixel-art para quienes saben que un buen detalle también puede tener sintaxis.</p></div></section>
+<section class="section-pad store-section"><div class="container site-container"><div class="row g-4 justify-content-center">{% for product in products %}<div class="col-lg-5"><article class="product-card product-{{ product.color }}"><div class="product-image"><img src="{{ url_for('static', filename=product.imagen) }}" alt="Llavero {{ product.nombre }}"></div><div class="product-info"><span class="card-kicker">llavero / plástico pixel-art</span><h2>{{ product.nombre }}</h2><p>{{ product.descripcion }}</p><div class="product-buy-row"><strong>S/ {{ "%.2f"|format(product.precio) }}</strong><button class="btn btn-coming" type="button" disabled>Próximamente <span>↗</span></button></div></div></article></div>{% endfor %}</div></div></section>
+<section class="section-pad shop-footnote"><div class="container site-container"><div class="tiny-terminal"><span class="code-prompt">&gt;</span> estado_de_tienda <span class="code-string">"en preparación"</span><span class="cursor-block"></span></div></div></section>
+{% endblock %}

@@ -1,0 +1,14 @@
+# Entorno virtual
+.venv/
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Configuración del asistente (opencode)
+.agents/
+skills-lock.json
+
+# Sistema
+.DS_Store

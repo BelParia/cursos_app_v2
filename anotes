@@ -1,0 +1,23 @@
+- Utilizar Boostrap para las plantillas
+- Separar archivos html, CSS, JS e imágenes
+- No repetir código, usar herencia en un archivo base.html (que será el padre) y todas las otras páginas heredaran de esta
+- Agregar más paginaas correspondientes, cada uno con su ruta respectiva en app.py
+
+- Mi página será sobre la venta de cursos virtuales, será 3 cursos báscicos: Python, R, Linux.
+        EL de python dura 24 horas por 25 soles
+        EL de R dura 20 horas por 20 soles
+        EL de Linux dura 15 horas por 20 soles
+- Crea una imagen adecuada y coherete para cada curso respectivo
+-MI página tambien ofrece 1 certificicado final para cada curso, este tiene un costo de 10 soles cada
+uno
+-Hay otra página donde se venden 2 artículos, son 2 llaveros, uno dice print('World') y el otro
+        world('print'). Cada uno cuesta 7.50 soles. Crea una imagen para cada llavero, que lleven un estilo
+	pixelart, pero en material de plastico.
+- Hay una página de oferta donde si adquieres los 3 cursos a la vez solo costaran 80 soles, incluido
+	los 3 certificados gratis. Además de ello, si deja una reseña o comentario sobre los cursos
+	se le enviará de regalo los 2 llaveros.
+- No trabajaremos con git, ya que el proyecto es inicial. Tampoco realices, por ahora, una ruta
+y página para realizar la compra, posteriormente  se implementará. 
+- Todo el proceso del desarrollo web será denominado como CursosAppV2, y crea un archivo.md o 
+	markdown en donde deberás escribir el procedimiento o lo que hiciste para que así yo 
+	entienda el proceso. Llama a ese archivo como PROCESO.md

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="CursosAppV2: aprende Python, R y Linux con una ruta clara.">
+    <title>{% block title %}CursosAppV2{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <nav class="navbar navbar-expand-lg site-nav" aria-label="Navegación principal">
+        <div class="container site-container">
+            <a class="navbar-brand brand-lockup" href="{{ url_for('inicio') }}">
+                <span class="brand-prompt">&gt;_</span>
+                <span>Cursos<span class="brand-accent">App</span><sup>V2</sup></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link {% if request.endpoint == 'inicio' %}active{% endif %}" href="{{ url_for('inicio') }}">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.endpoint == 'cursos' %}active{% endif %}" href="{{ url_for('cursos') }}">Cursos</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.endpoint == 'tienda' %}active{% endif %}" href="{{ url_for('tienda') }}">Tienda</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.endpoint == 'oferta' %}active{% endif %}" href="{{ url_for('oferta') }}">Oferta</a></li>
+                    <li class="nav-item nav-review-item"><a class="nav-link" href="{{ url_for('resenas') }}">Deja tu reseña <span class="nav-arrow">↗</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main id="contenido">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="container site-container flash-stack" aria-live="polite">
+                    {% for category, message in messages %}
+                        <div class="flash-message flash-{{ category }}" role="status">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-container d-flex flex-column flex-md-row justify-content-between gap-3">
+            <p class="footer-brand mb-0"><span class="brand-prompt">&gt;_</span> CursosAppV2</p>
+            <p class="footer-note mb-0">Aprender también es una forma de construir.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
